@@ -1,0 +1,75 @@
+/* Match the portfolio's reading typography and palette in the full CV. */
+body.portfolio-cv {
+  --cv-ink: #152d35;
+  --cv-muted: #53696d;
+  --cv-paper: #f7f7f1;
+  --cv-line: #d8e1dd;
+  --cv-accent: #086f69;
+  --cv-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--cv-paper);
+  color: var(--cv-ink);
+  font: 16px/1.65 var(--cv-font);
+}
+
+.portfolio-cv #quarto-header .navbar {
+  background: var(--cv-paper);
+  border-bottom: 1px solid var(--cv-line);
+}
+
+.portfolio-cv #quarto-header :is(.navbar-brand, .navbar-title, .nav-link) {
+  color: var(--cv-ink);
+  font-family: var(--cv-font);
+}
+
+.portfolio-cv #quarto-header .nav-link:hover,
+.portfolio-cv #quarto-header .nav-link.active {
+  color: var(--cv-accent);
+}
+
+.portfolio-cv #quarto-document-content {
+  width: min(100%, 55rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.portfolio-cv #quarto-document-content :is(h1, h2, h3) {
+  font-family: var(--cv-font);
+  color: var(--cv-ink);
+  font-weight: 650;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+
+.portfolio-cv #quarto-document-content h1 {
+  font-size: clamp(2.15rem, 4vw, 3.1rem);
+}
+
+.portfolio-cv #quarto-document-content h2 {
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  margin-top: 2rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--cv-line);
+}
+
+.portfolio-cv #quarto-document-content h3 {
+  font-size: clamp(1.12rem, 2vw, 1.35rem);
+  margin: 1.45rem 0 0.5rem;
+}
+
+.portfolio-cv #quarto-document-content :is(p, li) {
+  color: var(--cv-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.portfolio-cv #quarto-document-content p {
+  margin-bottom: 0.65rem;
+}
+
+.portfolio-cv #quarto-document-content a:not(.btn-primary, .btn-secondary, .anchorjs-link) {
+  color: var(--cv-accent);
+}
+
+.portfolio-cv #publications li {
+  margin-bottom: 0.75rem;
+}

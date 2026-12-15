@@ -28,9 +28,6 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -73,45 +70,46 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="theme-blue-v7.css">
+<link rel="stylesheet" href="cv-preview.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light portfolio-cv">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="./index.html">
+    <a class="navbar-brand" href="index.html">
     <span class="navbar-title">Laura Gabriela Ortiz Huerta</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
+
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
+    <a class="nav-link" href="index.html">
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./cv.html" aria-current="page"> 
+    <a class="nav-link active" href="cv.html" aria-current="page">
 <span class="menu-text">CV &amp; Career</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./contact.html"> 
+    <a class="nav-link" href="index.html#contact">
 <span class="menu-text">Contact</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./es/index.html"> 
+    <a class="nav-link" href="es/cv.html">
 <span class="menu-text">ES</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
+    <a class="nav-link" href="cv.html">
 <span class="menu-text">EN</span></a>
   </li>  
   <li class="nav-item compact">
@@ -168,7 +166,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong><a href="https://www.rrc.texas.gov/">Railroad Commission of Texas (RRC)</a></strong> · Nov 2023 – May 2026</p>
 <p>Provided scientific advising and technical analysis to support decisions alongside the State Seismologist and the Assistant Director of Technical Permitting on induced seismicity, injection wells, CO₂ geological storage, and subsurface investigations. Monitored seismic activity across Texas in coordination with academic institutions and industry partners, preparing technical reports for operational follow-up.</p>
 <p>Developed Python tools (including web interfaces) integrated with Snowflake (SQL) to automate analyses, ensure data traceability, and generate reports; delivered visualizations in ArcGIS, HTML web maps, and Power BI. Led the implementation of InSAR ground-deformation workflows (OPERA-DISP/NASA, ISCE+, MintPy), developed an application, coordinated an internal training group, and created an agency-wide knowledge portal.</p>
-<p><a href="assets/insar/Class-II-Ortiz-HuertaAvitt-2.pdf">InSAR technical presentation</a> · <a href="assets/insar/Laura-Ortiz-Huerta-Monitoring-Technologies-and-Tools.pdf">Monitoring technologies and tools</a></p>
+<p><a href="assets/insar/Class-II-Ortiz-HuertaAvitt-2.pdf">InSAR technical presentation</a></p>
 </section>
 <section id="engineering-specialist" class="level3">
 <h3 class="anchored" data-anchor-id="engineering-specialist">Engineering Specialist</h3>
@@ -715,46 +713,7 @@ Ortiz Figueroa, Modesto and <strong>Ortiz-Huerta, Laura G.</strong> (2014). L. H
 </div>
   </div>
 </footer>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const path = window.location.pathname;
-  const spanish = /\/es\//.test(path);
-  const page = path.split('/').pop() || 'index.html';
-  const base = new URL(spanish ? '../' : './', window.location.href);
-  const labels = {
-    'index.html': ['Home', 'Inicio'],
-    'cv.html': ['CV & Career', 'CV y Trayectoria'],
-    'contact.html': ['Contact', 'Contacto']
-  };
-  document.querySelectorAll('#quarto-header .navbar-nav a.nav-link').forEach(link => {
-    const label = link.querySelector('.menu-text');
-    if (!label) return;
-    const icon = link.querySelector('i[aria-label]');
-    if (spanish && icon) {
-      const profile = icon.classList.contains('bi-linkedin') ? 'LinkedIn' : 'ResearchGate';
-      icon.setAttribute('aria-label', 'Perfil de ' + profile);
-    }
-    const language = label.textContent.trim();
-    if (language === 'ES' || language === 'EN') {
-      link.href = new URL((language === 'ES' ? 'es/' : '') + page, base).href;
-      link.hreflang = language.toLowerCase();
-      link.classList.toggle('active', language === (spanish ? 'ES' : 'EN'));
-      link.removeAttribute('aria-current');
-      if (language === (spanish ? 'ES' : 'EN')) link.setAttribute('aria-current', 'page');
-      return;
-    }
-    const target = new URL(link.href).pathname.split('/').pop() || 'index.html';
-    if (!labels[target]) return;
-    label.textContent = labels[target][spanish ? 1 : 0];
-    link.href = new URL((spanish ? 'es/' : '') + target, base).href;
-    link.classList.toggle('active', target === page);
-    link.removeAttribute('aria-current');
-    if (target === page) link.setAttribute('aria-current', 'page');
-  });
-  const toggle = document.querySelector('.navbar-toggler');
-  if (spanish && toggle) toggle.setAttribute('aria-label', 'Alternar navegación');
-});
-</script>
+
 
 
 
