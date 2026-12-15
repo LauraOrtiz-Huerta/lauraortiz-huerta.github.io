@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>San Diego–Tijuana · Presentación científica</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #152d35; background: #f7f7f1; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { border-bottom: 1px solid #d8e1dd; padding: 1rem max(1rem, calc((100% - 1060px) / 2)); font-weight: 650; }
+main { width: min(1060px, calc(100% - 2rem)); margin: 2rem auto; }
+main > a { display: inline-block; margin-bottom: .75rem; }
+a { color: #086f69; }
+.viewer { background: #102b35; color: white; border-radius: 1rem; overflow: hidden; }
+.stage { display: grid; place-items: center; padding: clamp(.6rem, 3vw, 1.5rem); background: #102b35; }
+.slide { display: grid; align-content: center; gap: .65rem; width: 100%; aspect-ratio: 16 / 9; background: #edf2eb; color: #152d35; padding: 7%; }
+.slide h2 { font-size: clamp(1.1rem, 4vw, 2.6rem); margin: 0; line-height: 1.1; }
+.slide p { margin: 0; font-size: clamp(.8rem, 2vw, 1.1rem); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem; padding: 0 .7rem .8rem; }
+button { min-height: 44px; font: inherit; border: 1px solid #8da6a8; border-radius: .5rem; padding: .45rem .7rem; color: white; background: transparent; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, .viewer:focus-visible, a:focus-visible { outline: 3px solid #d5f1a6; outline-offset: -3px; }
+output { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
+.viewer:fullscreen, .viewer.expanded { display: flex; flex-direction: column; justify-content: center; border-radius: 0; }
+.viewer.expanded { position: fixed; inset: 0; z-index: 1; }
+.viewer:fullscreen .slide, .viewer.expanded .slide { width: min(100%, 105dvh); }
+.slide { display: block; padding: 0; height: auto; aspect-ratio: auto; object-fit: contain; }
+</style>
+</head>
+<body>
+<header>Laura Gabriela Ortiz Huerta</header>
+<main>
+<a href="../../es/#san-diego-tijuana-project">← Volver a proyectos</a>
+<section class="viewer" tabindex="0" aria-label="Visor de diapositivas">
+  <div class="stage"><img class="slide" width="1600" height="1233" alt=""></div>
+  <div class="controls">
+    <button id="previous" type="button">← Anterior</button>
+    <output id="count" aria-live="polite"></output>
+    <button id="next" type="button">Siguiente →</button>
+    <button id="fullscreen" type="button">Pantalla completa</button>
+  </div>
+</section>
+</main>
+<script>
+const english = location.hash === "#en";
+if (english) {
+  document.documentElement.lang = "en";
+  document.querySelector("#previous").textContent = "← Previous";
+  document.querySelector("#next").textContent = "Next →";
+  document.querySelector("#fullscreen").textContent = "Full screen";
+  document.querySelector(".viewer").setAttribute("aria-label", "Slide viewer");
+  const back = document.querySelector("main > a");
+  back.href = "../../#san-diego-tijuana-project";
+  back.textContent = "← Back to projects";
+  back.lang = "en";
+}
+const slides = Array.from({ length: 19 }, (_, index) => [
+  `slide-${String(index + 1).padStart(2, "0")}.jpg`,
+  english ? `Slide ${index + 1} of the San Diego–Tijuana earthquake scenario presentation.`
+    : `Diapositiva ${index + 1} de la presentación sobre el escenario sísmico San Diego–Tijuana.`
+]);
+const viewer = document.querySelector(".viewer");
+const slide = viewer.querySelector("img");
+const previous = document.querySelector("#previous");
+const next = document.querySelector("#next");
+const count = document.querySelector("#count");
+const fullscreen = document.querySelector("#fullscreen");
+let current = 0;
+function show(index) {
+  current = Math.max(0, Math.min(index, slides.length - 1));
+  [slide.src, slide.alt] = slides[current];
+  count.textContent = `${current + 1} / ${slides.length}`;
+  previous.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+}
+function updateFullscreen() {
+  const active = document.fullscreenElement === viewer || viewer.classList.contains("expanded");
+  fullscreen.textContent = english ? (active ? "Exit full screen" : "Full screen")
+    : (active ? "Salir de pantalla completa" : "Pantalla completa");
+}
+previous.addEventListener("click", () => show(current - 1));
+next.addEventListener("click", () => show(current + 1));
+viewer.addEventListener("keydown", event => {
+  if (event.key === "Escape" && viewer.classList.contains("expanded")) {
+    viewer.classList.remove("expanded");
+    updateFullscreen();
+  }
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    show(current + (event.key === "ArrowLeft" ? -1 : 1));
+  }
+});
+fullscreen.addEventListener("click", async () => {
+  if (document.fullscreenElement === viewer) await document.exitFullscreen();
+  else if (viewer.classList.contains("expanded")) viewer.classList.remove("expanded");
+  else {
+    try { await viewer.requestFullscreen(); }
+    catch { viewer.classList.add("expanded"); }
+  }
+  updateFullscreen();
+});
+document.addEventListener("fullscreenchange", updateFullscreen);
+show(0);
+</script>
+</body>
+</html>
