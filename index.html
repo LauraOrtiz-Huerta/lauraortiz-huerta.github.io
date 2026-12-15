@@ -42,7 +42,7 @@
 .building-frame { display: grid; grid-template-rows: repeat(5, 1fr); align-self: end; width: min(70%, 86px); height: 83%; border: 2px solid #a9ddd5; border-bottom: 0; background: #183c48b8; transform-origin: center bottom; }
 .building-frame span { background: linear-gradient(90deg, transparent 49%, #83b6b790 49% 51%, transparent 51%); }
 .building-frame span + span { border-top: 1px solid #83b6b7; }
-.structural-visual.is-visible .building-frame { animation: sway 1.65s ease-in-out 2 .35s; }
+.structural-visual.is-visible .building-frame { animation: sway 1.65s ease-in-out 3 .35s; }
 @keyframes sway { 0%, 50%, 100% { transform: skewX(0); } 25% { transform: skewX(-5deg); } 75% { transform: skewX(5deg); } }
 @media (prefers-reduced-motion: reduce) { .structural-visual.is-visible .building-frame { animation: none; } }
 </style></head>
@@ -85,5 +85,5 @@
 <section class="section" id="contact"><div class="wrap"><div class="contactbox"><div><div class="eyebrow">06 / Get in touch</div><h2>Let’s work on something meaningful.</h2><p>Open to professional opportunities, technical consulting and research collaborations in Spain and internationally.</p><a class="btn" href="mailto:lortiz.huerta@gmail.com">Send an email ↗</a></div><div class="contactlinks"><a href="mailto:lortiz.huerta@gmail.com"><div><small>Email</small>lortiz.huerta@gmail.com</div>↗</a><a href="https://www.linkedin.com/in/lauraortizhuerta" target="_blank" rel="noopener"><div><small>Professional network</small>LinkedIn</div>↗</a><a href="https://www.researchgate.net/profile/Laura-Gabriela-Ortiz-Huerta" target="_blank" rel="noopener"><div><small>Scientific profile</small>ResearchGate</div>↗</a><a href="cv.html#downloads" target="_blank" rel="noopener"><div><small>Curriculum vitae</small>PDF downloads</div>↗</a></div></div></div></section>
 </main><footer class="footer"><div class="wrap footin"><span>Laura Gabriela Ortiz Huerta, PhD · La Rioja, Spain</span></div></footer><a class="back" href="#top" aria-label="Back to top" hidden>↑</a>
 <script>const menu=document.querySelector('.navtoggle'),nav=document.querySelector('.navlinks');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}});const filters=[...document.querySelectorAll('.filter')];filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.project').forEach(p=>p.hidden=b.dataset.filter!=='all'&&!p.dataset.category.split(' ').includes(b.dataset.filter))}));const back=document.querySelector('.back');window.addEventListener('scroll',()=>back.hidden=window.scrollY<600,{passive:true});</script>
-<script src="assets/structural-project.js"></script>
+<script src="assets/structural-project.js?v=3"></script>
 </body></html>

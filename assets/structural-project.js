@@ -46,10 +46,12 @@ draw();
 const panel = drawing.closest(".structural-visual");
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    panel.classList.add("is-visible");
-    observer.disconnect();
-  }, { threshold: .35 });
+    if (!entry.isIntersecting) {
+      panel.classList.remove("is-visible");
+    } else if (entry.intersectionRatio >= .35) {
+      panel.classList.add("is-visible");
+    }
+  }, { threshold: [0, .35] });
   observer.observe(panel);
 } else {
   panel.classList.add("is-visible");
