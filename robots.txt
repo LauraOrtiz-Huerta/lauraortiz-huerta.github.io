@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lauraortiz-huerta.github.io/sitemap.xml
