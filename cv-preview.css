@@ -70,6 +70,7 @@ body.portfolio-cv {
   color: var(--cv-accent);
 }
 
-.portfolio-cv #publications li {
+.portfolio-cv #publications li,
+.portfolio-cv #talks li {
   margin-bottom: 0.75rem;
 }
